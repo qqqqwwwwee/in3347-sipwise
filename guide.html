@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>评估者指南 · 酌知 Sipwise</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide-shell { width: min(960px, 100%); margin: 0 auto; padding: 48px 30px 80px; }
+    .guide-shell h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(42px, 6vw, 68px); line-height: 1.05; letter-spacing: -.05em; }
+    .guide-shell h2 { margin: 42px 0 12px; font-family: var(--font-display); font-size: 31px; letter-spacing: -.03em; }
+    .guide-shell h3 { margin: 24px 0 8px; font-family: var(--font-display); font-size: 22px; }
+    .guide-shell p, .guide-shell li { color: var(--ink-soft); font-size: 15px; }
+    .guide-lead { max-width: 760px; font-size: 18px !important; }
+    .guide-card { margin: 16px 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+    .guide-card.before { border-left: 4px solid var(--terracotta); }
+    .guide-card.done { border-left: 4px solid var(--green); }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guide-grid .guide-card { margin: 0; }
+    .guide-steps { counter-reset: step; list-style: none; padding: 0; }
+    .guide-steps li { position: relative; margin: 0 0 13px; padding-left: 40px; }
+    .guide-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green-dark); font-size: 12px; font-weight: 800; }
+    .guide-tag { display: inline-block; padding: 4px 9px; border-radius: 4px; background: var(--green-soft); color: var(--green-dark); font-size: 11px; font-weight: 800; }
+    .guide-tag.warn { background: var(--terracotta-soft); color: var(--terracotta-dark); }
+    .guide-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .guide-table th, .guide-table td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; font-size: 13px; }
+    .guide-table th { color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .guide-code { padding: 2px 6px; border-radius: 5px; background: var(--paper-deep); font-family: Consolas, monospace; font-size: 12px; }
+    .guide-callout { padding: 18px 20px; border-radius: var(--radius-md); background: #eef3ed; color: var(--green-dark); font-size: 14px; }
+    .guide-footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 720px) {
+      .guide-shell { padding: 32px 18px 60px; }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" style="text-decoration:none" aria-label="酌知 Sipwise 原型">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M12 7h16v7c0 6-3.2 10.2-7 11.4V31h5v2H14v-2h5v-5.6C15.2 24.2 12 20 12 14V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M13 14c3.5 1.2 10.5 1.2 14 0" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20.6" r="1.7" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy"><span class="brand-cn">酌知</span><span class="brand-en">SIPWISE</span></span>
+      </a>
+      <a class="btn btn-primary btn-small" href="index.html" style="margin-left:auto">打开原型 →</a>
+    </div>
+  </header>
+
+  <main class="guide-shell">
+    <p class="eyebrow">Assessor guide · 6–8 分钟走通</p>
+    <h1>评估者指南</h1>
+    <p class="guide-lead">这是一份可操作的高保真原型，不是真实商店。所有酒款、价格、配餐和库存均为课堂示例；语音为 Wizard-of-Oz 的文字模拟，不调用语音识别或支付 API。</p>
+
+    <div class="guide-callout" style="margin-top:24px">
+      <strong>先选路线：</strong>本项目采用 <strong>Route A — GUI 为主，加一个实际起作用的语音功能</strong>。两条主任务都能完全用图形界面完成；语音用于在已有筛选上补充或修正自然语言条件。
+    </div>
+
+    <h2>两条任务</h2>
+    <div class="guide-grid">
+      <section class="guide-card">
+        <span class="guide-tag">T1 · 选一瓶晚餐酒</span>
+        <h3>找到并存入清单</h3>
+        <ol class="guide-steps">
+          <li>在首页输入“不太涩、带点果香的红酒，配烤鸡，150 以内”，或点“周五晚餐”场景卡。</li>
+          <li>结果页显示 3 瓶。先看每张卡的“为什么”，可以选择两瓶“对比”。</li>
+          <li>打开任一瓶详情，读“为什么适合这一次”，点“存到品鉴清单”。</li>
+          <li>点底部提示的“查看清单”，或在顶部进入“品鉴清单”。完成条件：清单里出现这瓶，并带有“存于 烤鸡晚餐”。</li>
+        </ol>
+      </section>
+      <section class="guide-card">
+        <span class="guide-tag">T2 · 喝完后更新档案</span>
+        <h3>记录这一杯，改变下一次推荐</h3>
+        <ol class="guide-steps">
+          <li>在品鉴清单里点“记录这一杯”。</li>
+          <li>选“喜欢 / 一般 / 不喜欢”，再选至少一个口感词，例如“偏酸”“果味足”。</li>
+          <li>点“保存并更新口味档案”。完成条件：口味档案出现“已根据这次记录更新”、一条记录、偏好强度条和新的两瓶推荐。</li>
+          <li>可点“撤销这次更新”，确认记录消失。</li>
+        </ol>
+      </section>
+    </div>
+
+    <h2>语音与异常路径</h2>
+    <p>点右上角“语音说”。在弹层里选择示例句或输入你本来会说的话，再点“开始说话”。点击“原型演示（评估用）”展开快速触发按钮。</p>
+    <p>如果已经有一组线索，从结果、清单或档案页打开语音都会先显示并保留它；修改只改这句话提到的字段。主页面的主表单重新提交才会从空条件开始。没有条件时，权限拒绝页不会假称“线索还在”。</p>
+    <table class="guide-table">
+      <thead><tr><th>要展示的行为</th><th>怎么触发</th><th>应该看到什么</th></tr></thead>
+      <tbody>
+        <tr><td>正常语音</td><td>首页打开语音，选“不太涩的红酒，配烤鸡，150 以内”，开始说话</td><td>识别摘要显示 4 个条件；“应用后”显示同样的条件；应用后进入 3 个结果</td></tr>
+        <tr><td>缺信息 / 两轮澄清</td><td>在语音演示里点“缺预算”，或说“想找一瓶配烤鸡的酒”</td><td>先问预算；选 ¥150 后再问红/白；选红后才允许应用</td></tr>
+        <tr><td>更正预算</td><td>先在结果页，打开语音，点“更正预算”</td><td>“这句话里”只有 ≤¥200；“应用后”仍保留红葡萄酒、低单宁、果香、烤鸡</td></tr>
+        <tr><td>冲突（干型 vs 甜）</td><td>在结果页，点“干型 / 甜冲突”</td><td>对话框问“这次想保留哪一个？”，未选择前“应用”禁用</td></tr>
+        <tr><td>麦克风被拒绝</td><td>点“麦克风被拒绝”</td><td>具体说明原因；提供“改用键盘输入”；现有线索不丢</td></tr>
+        <tr><td>没有结果</td><td>先在结果页，点“没有结果”，应用后</td><td>说明 0 瓶和当前条件；提供“放宽预算到 ¥98 · 1 瓶”等单条件恢复</td></tr>
+        <tr><td>没听清</td><td>点“没听清”</td><td>明确说没听清；不编造条件；“应用”不可用；可再说一次/改用键盘</td></tr>
+        <tr><td>不支持的请求</td><td>点“无硫 / 健康说法”</td><td>说明无硫数据不可筛选；保留其余条件继续，不假装判断</td></tr>
+      </tbody>
+    </table>
+
+    <h2>状态与保留规则</h2>
+    <div class="guide-grid">
+      <div class="guide-card before">
+        <span class="guide-tag warn">会被保留</span>
+        <ul>
+          <li>从结果进详情再返回：筛选条件、结果数量、滚动位置。</li>
+          <li>关闭语音/取消：未应用的语音不会改动现有条件。</li>
+          <li>从语音切回键盘：已输入文字和现有条件都在。</li>
+          <li>列表移除后 6.5 秒内可撤销。</li>
+          <li>刷新页面后：清单、品鉴记录和当前条件仍在（localStorage）。</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <span class="guide-tag">会改变</span>
+        <ul>
+          <li>语音或筛选器应用成功后：结果重新排序。</li>
+          <li>记录品鉴后：口味档案与新推荐改变。</li>
+          <li>重置演示：清空清单、记录、口味档案并回到初始首页。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>模拟部分与边界</h2>
+    <ul>
+      <li><strong>语音识别：</strong>没有真实 ASR、VAD 或 TTS。操作员把参与者原话输入“你本来会怎么说”，原型仅演示意图解析、澄清、确认、修正、恢复和状态更新。真实测试时按 Wizard-of-Oz 规则由人控制。</li>
+      <li><strong>数据：</strong>10 瓶虚构酒款；价格、酒款和搭配只用于评估任务，不可用于真实购买、健康或医疗判断。</li>
+      <li><strong>功能：</strong>没有账号、支付、库存、配送、后端或真实酒款数据库。推荐由透明的本地规则计算，不调用 AI/LLM。</li>
+      <li><strong>无障碍：</strong>已检查对比度、键盘路径、可见焦点、文本替代、非颜色状态、reduced motion；未声称通过屏幕阅读器或真实残障用户测试。详见报告第 6 节与附录。</li>
+    </ul>
+
+    <h2>重置与本地运行</h2>
+    <p>页脚的“重置演示数据”会清空 localStorage 中的清单、记录和当前条件，并回到首页。若浏览器阻止 file:// 下的存储，可在项目目录运行：</p>
+    <p>公网入口：<span class="guide-code">https://qqqqwwwwee.github.io/in3347-sipwise/</span>；评估指南：<span class="guide-code">https://qqqqwwwwee.github.io/in3347-sipwise/guide.html</span>。本地备份可运行 <span class="guide-code">python -m http.server 4173</span>，或直接双击 <span class="guide-code">standalone.html</span>（CSS/JS 已内联）。</p>
+
+    <div class="guide-footer">
+      酌知 Sipwise · IN3347 HCI Final Project · 高保真原型与评估材料。所有示例数据仅用于课程评估。
+    </div>
+  </main>
+</body>
+</html>

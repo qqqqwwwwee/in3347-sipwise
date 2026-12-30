@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assessor Guide · Sipwise</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide-shell { width: min(960px, 100%); margin: 0 auto; padding: 48px 30px 80px; }
+    .guide-shell h1 { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(42px, 6vw, 68px); line-height: 1.05; letter-spacing: -.05em; }
+    .guide-shell h2 { margin: 42px 0 12px; font-family: var(--font-display); font-size: 31px; letter-spacing: -.03em; }
+    .guide-shell h3 { margin: 24px 0 8px; font-family: var(--font-display); font-size: 22px; }
+    .guide-shell p, .guide-shell li { color: var(--ink-soft); font-size: 15px; }
+    .guide-lead { max-width: 760px; font-size: 18px !important; }
+    .guide-card { margin: 16px 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
+    .guide-card.before { border-left: 4px solid var(--terracotta); }
+    .guide-card.done { border-left: 4px solid var(--green); }
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .guide-grid .guide-card { margin: 0; }
+    .guide-steps { counter-reset: step; list-style: none; padding: 0; }
+    .guide-steps li { position: relative; margin: 0 0 13px; padding-left: 40px; }
+    .guide-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green-dark); font-size: 12px; font-weight: 800; }
+    .guide-tag { display: inline-block; padding: 4px 9px; border-radius: 4px; background: var(--green-soft); color: var(--green-dark); font-size: 11px; font-weight: 800; }
+    .guide-tag.warn { background: var(--terracotta-soft); color: var(--terracotta-dark); }
+    .guide-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .guide-table th, .guide-table td { padding: 10px 12px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; font-size: 13px; }
+    .guide-table th { color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .guide-code { padding: 2px 6px; border-radius: 5px; background: var(--paper-deep); font-family: Consolas, monospace; font-size: 12px; }
+    .guide-callout { padding: 18px 20px; border-radius: var(--radius-md); background: #eef3ed; color: var(--green-dark); font-size: 14px; }
+    .guide-footer { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    @media (max-width: 720px) {
+      .guide-shell { padding: 32px 18px 60px; }
+      .guide-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .site-header { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .guide-shell { width: 100%; padding: 22px 30px 18px; }
+      .guide-shell h1 { font-size: 54px; }
+      .guide-shell h2 { margin: 30px 0 10px; }
+      .guide-shell h3 { margin: 16px 0 8px; }
+      .guide-grid { display: block; }
+      .guide-grid .guide-card { margin: 10px 0; }
+      .guide-card { padding: 18px 22px; break-inside: avoid; page-break-inside: avoid; }
+      .guide-shell h2, .guide-shell h3 { break-after: avoid; page-break-after: avoid; }
+      .guide-table thead { display: table-header-group; }
+      .guide-table tr { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://qqqqwwwwee.github.io/in3347-sipwise/" style="text-decoration:none" aria-label="Sipwise prototype">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M12 7h16v7c0 6-3.2 10.2-7 11.4V31h5v2H14v-2h5v-5.6C15.2 24.2 12 20 12 14V7Z" stroke="currentColor" stroke-width="1.8"/><path d="M13 14c3.5 1.2 10.5 1.2 14 0" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20.6" r="1.7" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-copy"><span class="brand-cn">酌知</span><span class="brand-en">SIPWISE</span></span>
+      </a>
+      <a class="btn btn-primary btn-small" href="https://qqqqwwwwee.github.io/in3347-sipwise/" style="margin-left:auto">Open prototype →</a>
+    </div>
+  </header>
+
+  <main class="guide-shell">
+    <p class="eyebrow">Assessor guide · a 6–8 minute walkthrough</p>
+    <h1>Assessor Guide</h1>
+    <p class="guide-lead">This is a working high-fidelity prototype, not a real store. All wines, prices, pairings, and stock are classroom sample data. Voice is a Wizard-of-Oz text simulation: no speech-recognition or payment API is called.</p>
+
+    <div class="guide-callout" style="margin-top:24px">
+      <strong>Choose a route first:</strong> This project uses <strong>Route A — GUI-first, with one voice feature that actually works</strong>. Both main tasks can be completed entirely through the graphical interface; voice is used to add or revise natural-language conditions on top of existing filters.
+    </div>
+
+    <h2>The two tasks</h2>
+    <div class="guide-grid">
+      <section class="guide-card">
+        <span class="guide-tag">T1 · Pick one wine for dinner</span>
+        <h3>Find it and save it to your list</h3>
+        <ol class="guide-steps">
+          <li>On the home page, type “不太涩、带点果香的红酒，配烤鸡，150 以内” (a red wine that isn’t too tannic, with a little fruit, for roast chicken, under 150), or click the Friday Dinner scene card (周五晚餐).</li>
+          <li>The results page shows 3 wines. Read the “Why (为什么)” on each card first; you can select two wines to “Compare (对比)”.</li>
+          <li>Open any wine’s details, read “Why this fits this time (为什么适合这一次)”, and click “Save to Tasting List (存到品鉴清单)”.</li>
+          <li>Click “View List (查看清单)” in the prompt at the bottom, or go to “Tasting List (品鉴清单)” at the top. Success condition: the wine appears in the list with the tag “Saved for Roast Chicken Dinner (存于 烤鸡晚餐)”.</li>
+        </ol>
+      </section>
+      <section class="guide-card">
+        <span class="guide-tag">T2 · Update your profile after drinking</span>
+        <h3>Record this glass, change the next recommendation</h3>
+        <ol class="guide-steps">
+          <li>In the tasting list, click “Record This Glass (记录这一杯)”.</li>
+          <li>Choose “Like / So-so / Dislike (喜欢 / 一般 / 不喜欢)”, then choose at least one taste word, for example “A bit sour (偏酸)” or “Very fruity (果味足)”.</li>
+          <li>Click “Save and Update Taste Profile (保存并更新口味档案)”. Success condition: the taste profile shows “Updated from this record (已根据这次记录更新)”, one entry, the preference-strength bars, and two new recommendations.</li>
+          <li>You can click “Undo This Update (撤销这次更新)” and confirm that the record disappears.</li>
+        </ol>
+      </section>
+    </div>
+
+    <h2>Voice and edge cases</h2>
+    <p>Click “Voice (语音说)” in the top-right corner. In the panel, choose a sample sentence or type what you would actually say, then click “Start Speaking (开始说话)”. Click “Prototype Demo (for assessment) (原型演示（评估用）)” to expand the quick-trigger buttons.</p>
+    <p>If a set of clues already exists, opening voice from the results, list, or profile page first displays and preserves it; a revision changes only the fields mentioned in that sentence. Only resubmitting the main form on the home page starts from empty conditions. When there are no conditions, the permission-denied page does not falsely claim that “your clues are still here”.</p>
+    <table class="guide-table">
+      <thead><tr><th>Behaviour to demonstrate</th><th>How to trigger it</th><th>What you should see</th></tr></thead>
+      <tbody>
+        <tr><td>Normal voice</td><td>On the home page, open Voice, choose “A red wine that isn’t too tannic, for roast chicken, under 150 (不太涩的红酒，配烤鸡，150 以内)”, and click Start Speaking</td><td>The recognition summary shows 4 conditions; “After applying (应用后)” shows the same conditions; applying takes you to 3 results</td></tr>
+        <tr><td>Missing information / two-round clarification</td><td>In the voice demo, click “Missing budget (缺预算)”, or say “I’d like a wine to go with roast chicken (想找一瓶配烤鸡的酒)”</td><td>It asks for the budget first; after you choose ¥150 it asks red or white; only after you choose red is Apply enabled</td></tr>
+        <tr><td>Correct the budget</td><td>Starting on the results page, open Voice and click “Correct budget (更正预算)”</td><td>“In this sentence (这句话里)” shows only ≤¥200; “After applying (应用后)” still keeps red wine, low tannin, fruity, and roast chicken</td></tr>
+        <tr><td>Conflict (dry vs sweet)</td><td>On the results page, click “Dry / sweet conflict (干型 / 甜冲突)”</td><td>The dialog asks “Which one do you want to keep this time? (这次想保留哪一个？)”; Apply is disabled until you choose</td></tr>
+        <tr><td>Microphone denied</td><td>Click “Microphone denied (麦克风被拒绝)”</td><td>It states the specific reason; offers “Switch to keyboard input (改用键盘输入)”; existing clues are not lost</td></tr>
+        <tr><td>No results</td><td>Starting on the results page, click “No results (没有结果)” and apply</td><td>It explains that there are 0 wines and shows the current conditions; offers single-condition recoveries such as “Relax budget to ¥98 · 1 wine (放宽预算到 ¥98 · 1 瓶)”</td></tr>
+        <tr><td>Not understood</td><td>Click “Didn’t catch that (没听清)”</td><td>It explicitly says it didn’t understand; it does not invent conditions; Apply is unavailable; you can speak again or switch to keyboard</td></tr>
+        <tr><td>Unsupported request</td><td>Click “Sulphite-free / health claims (无硫 / 健康说法)”</td><td>It explains that sulphite-free data cannot be filtered; keeps the remaining conditions and continues; it does not pretend to judge</td></tr>
+      </tbody>
+    </table>
+
+    <h2>State and retention rules</h2>
+    <div class="guide-grid">
+      <div class="guide-card before">
+        <span class="guide-tag warn">Preserved</span>
+        <ul>
+          <li>Going from results into details and back: filter conditions, result count, and scroll position.</li>
+          <li>Closing voice or cancelling: voice input that was not applied does not change existing conditions.</li>
+          <li>Switching from voice to keyboard: the typed text and existing conditions are both retained.</li>
+          <li>Removing an item from the list can be undone within 6.5 seconds.</li>
+          <li>After refreshing the page: the list, tasting records, and current conditions are still there (localStorage).</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <span class="guide-tag">Changes</span>
+        <ul>
+          <li>After voice or filters are applied successfully: results are re-sorted.</li>
+          <li>After recording a tasting: the taste profile and new recommendations change.</li>
+          <li>Reset demo (重置演示数据): clears the list, records, and taste profile, and returns to the initial home page.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Simulated parts and boundaries</h2>
+    <ul>
+      <li><strong>Voice recognition:</strong> there is no real ASR, VAD, or TTS. The operator enters the participant’s exact words into “How would you say it? (你本来会怎么说)”; the prototype only demonstrates intent parsing, clarification, confirmation, correction, recovery, and state updates. In real tests, a person controls it following Wizard-of-Oz rules.</li>
+      <li><strong>Data:</strong> 10 fictional wines; prices, wines, and pairings are for the assessment tasks only and must not be used for real purchases or for health or medical decisions.</li>
+      <li><strong>Features:</strong> there are no accounts, payments, inventory, delivery, backend, or real wine database. Recommendations are computed with transparent local rules; no AI/LLM is called.</li>
+      <li><strong>Accessibility:</strong> contrast, keyboard paths, visible focus, text alternatives, non-colour states, and reduced motion have been checked; no claim is made of passing screen-reader or real disabled-user testing. See Section 6 and the appendices of the report.</li>
+    </ul>
+
+    <h2>Reset and local run</h2>
+    <p>The footer’s “Reset Demo Data (重置演示数据)” clears the list, records, and current conditions from localStorage and returns to the home page. If the browser blocks storage under file://, run the following from the project directory:</p>
+    <p>Public entry point: <a class="guide-code" href="https://qqqqwwwwee.github.io/in3347-sipwise/" target="_blank" rel="noopener">https://qqqqwwwwee.github.io/in3347-sipwise/</a>; assessor guide: <a class="guide-code" href="https://qqqqwwwwee.github.io/in3347-sipwise/guide_en.html" target="_blank" rel="noopener">https://qqqqwwwwee.github.io/in3347-sipwise/guide_en.html</a>. For a local backup, run <span class="guide-code">python -m http.server 4173</span> in <span class="guide-code">submission/prototype</span>, or simply double-click <span class="guide-code">standalone.html</span> (the CSS and JS are inlined), which works offline without a server.</p>
+
+    <div class="guide-footer">
+      Sipwise · IN3347 HCI Final Project · High-fidelity prototype and assessment materials. All sample data is for coursework assessment only.
+    </div>
+  </main>
+</body>
+</html>
